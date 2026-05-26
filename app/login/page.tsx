@@ -1,16 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
+  const [email, setEmail] = useState<string>('')
+  const [password, setPassword] = useState<string>('')
+  const [error, setError] = useState<string>('')
   const router = useRouter()
 
-  async function handleSubmit(e) {
-    e.preventDefault() // Prevents default form refresh behavior
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
     setError('')
 
     try {
@@ -23,7 +23,7 @@ export default function LoginPage() {
       const data = await res.json()
 
       if (res.ok) {
-        router.push('/dashboard') // Route change on success
+        router.push('/dashboard')
       } else {
         setError(data.error || 'Something went wrong')
       }

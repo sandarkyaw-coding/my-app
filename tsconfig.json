@@ -18,6 +18,8 @@
         "name": "next"
       }
     ],
+    // 1. 🚫 REMOVED 'baseUrl' completely to fix the deprecation error
+    // 2. 🛠️ UPDATED 'paths' to resolve from the root workspace folder directly:
     "paths": {
       "@/*": ["./*"]
     }
